@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Data Handling Study Guide</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);padding:20px;min-height:100vh}
+.container{max-width:1400px;margin:0 auto}
+header{background:#fff;padding:30px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.2);margin-bottom:30px;text-align:center}
+h1{color:#2c3e50;font-size:2.5em;margin-bottom:10px}
+.subtitle{color:#666;font-size:1.1em;margin:10px 0}
+.nav-links{margin-top:15px;padding-top:15px;border-top:2px solid #e0e0e0}
+.nav-link{display:inline-block;background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);color:#fff;padding:10px 25px;border-radius:25px;text-decoration:none;margin:5px;font-weight:600;transition:transform 0.3s}
+.nav-link:hover{transform:translateY(-3px)}
+.section-card{background:#fff;padding:35px;margin:25px 0;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.section-header{display:flex;align-items:center;gap:15px;padding-bottom:20px;border-bottom:3px solid #f093fb;margin-bottom:25px}
+.section-icon{font-size:2.5em}
+.section-title{color:#2c3e50;font-size:1.8em;font-weight:bold}
+.concept-box{background:#f8f9fa;padding:25px;margin:20px 0;border-radius:10px;border-left:4px solid #f093fb}
+.concept-box h3{color:#f5576c;margin-bottom:15px;font-size:1.3em}
+.concept-box p{line-height:1.8;color:#555;margin:10px 0}
+.concept-box ul{margin-left:25px;margin-top:15px;line-height:2}
+.concept-box li{margin-bottom:8px;color:#555}
+.code-block{background:#2c3e50;color:#fff;padding:25px;border-radius:8px;margin:20px 0;overflow-x:auto;font-family:'Courier New',monospace;font-size:0.95em;line-height:2;white-space:pre;tab-size:4}
+.question-card{background:#f8f9fa;padding:30px;margin:25px 0;border-radius:10px;border-left:4px solid #f5576c}
+.qnum{background:#f5576c;color:#fff;padding:5px 15px;border-radius:20px;font-weight:bold;display:inline-block;margin-bottom:15px}
+.qtxt{color:#2c3e50;font-size:1.15em;line-height:1.8;margin:15px 0 20px 0}
+textarea{width:100%;min-height:180px;padding:20px;border:2px solid #ddd;border-radius:8px;font-family:'Courier New',monospace;font-size:14px;margin:10px 0;line-height:1.8}
+textarea:focus{outline:none;border-color:#f5576c;background:#fff5f7}
+button{padding:12px 25px;margin:5px;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:all 0.3s;font-size:0.95em}
+.btn-reveal{background:#f5576c;color:#fff}
+.btn-reveal:hover{background:#e04458;transform:translateY(-2px)}
+.btn-clear{background:#e74c3c;color:#fff}
+.answer{margin-top:20px;padding:25px;background:#e8f5e9;border-radius:8px;border-left:4px solid #4caf50;display:none}
+.answer.show{display:block;animation:slide 0.3s}
+@keyframes slide{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.answer h4{color:#2e7d32;margin-bottom:20px;font-size:1.2em}
+.answer p{line-height:2;margin:15px 0;color:#555}
+.answer ul{margin-left:25px;margin-top:15px;line-height:2}
+.answer li{margin-bottom:10px;color:#555}
+.breakdown{background:#f8f9fa;padding:25px;border-radius:8px;margin-top:20px}
+.breakdown h4{color:#f5576c;margin-bottom:20px}
+.breakdown ol{margin-left:20px;line-height:2.2;color:#555}
+.breakdown li{margin-bottom:8px}
+.breakdown strong{color:#2c3e50}
+.highlight{background:#fff3cd;border-left:4px solid #ffc107;padding:20px;margin:20px 0;border-radius:5px}
+.comparison-table{width:100%;border-collapse:collapse;margin:25px 0;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.comparison-table th{background:#f5576c;color:#fff;padding:15px;text-align:left;font-size:1em}
+.comparison-table td{padding:15px;border-bottom:1px solid #e0e0e0;line-height:1.8}
+.comparison-table tr:hover{background:#fff5f7}
+.note-box{background:#e3f2fd;border-left:4px solid #2196f3;padding:20px;margin:20px 0;border-radius:5px}
+.note-box strong{color:#1976d2}
+footer{text-align:center;color:#fff;margin-top:40px;padding:25px}
+footer a{color:#fff;text-decoration:underline}
+@media (max-width:768px){h1{font-size:1.8em}.section-card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>📊 IB Data Handling Study Guide</h1>
+<p class="subtitle">DP Computer Science - Arrays, Strings & Searching Algorithms</p>
+<p style="color:#666;margin-top:10px">Master data manipulation and search techniques with IB pseudocode</p>
+<div class="nav-links">
+<a href="https://pseudocodeinteractive.netlify.app/" class="nav-link" target="_blank">📝 Pseudocode Practice</a>
+<a href="https://pseudocode.deepjain.com/" class="nav-link" target="_blank">📖 Reference</a>
+</div>
+</header>
+
+<!-- String Manipulation Section -->
+<div class="section-card">
+<div class="section-header">
+<span class="section-icon">🔤</span>
+<span class="section-title">String Manipulation</span>
+</div>
+
+<div class="concept-box">
+<h3>What is String Manipulation?</h3>
+<p><strong>String manipulation</strong> involves processing and transforming text data character by character. In IB pseudocode, strings are treated as arrays of characters with index-based access.</p>
+<ul>
+<li><strong>Indexing:</strong> Strings are zero-indexed: STR[0] is the first character</li>
+<li><strong>Length:</strong> Use a LENGTH variable or method to determine string size</li>
+<li><strong>Character Access:</strong> Individual characters accessed via array notation</li>
+<li><strong>Common Operations:</strong> Concatenation, reversal, searching, substring extraction</li>
+</ul>
+</div>
+
+<div class="concept-box">
+<h3>String Concatenation</h3>
+<p><strong>Purpose:</strong> Join two or more strings together to create a new string</p>
+<div class="code-block">// Concatenate two strings A and B
+RESULT = ""
+LENGTH_A = length of A
+LENGTH_B = length of B
+
+// Append all characters from A
+loop I from 0 to LENGTH_A - 1
+    RESULT = RESULT + A[I]
+end loop
+
+// Append all characters from B
+loop I from 0 to LENGTH_B - 1
+    RESULT = RESULT + B[I]
+end loop
+
+output RESULT</div>
+
+<div class="note-box">
+<strong>Note:</strong> In many IB questions, you can use the simpler notation <code>RESULT = A + B</code>, but understanding the character-by-character approach shows deeper algorithmic thinking.
+</div>
+</div>
+
+<div class="concept-box">
+<h3>String Reversal</h3>
+<p><strong>Purpose:</strong> Create a new string with characters in reverse order</p>
+<div class="code-block">// Reverse string S
+REV = ""
+LENGTH_S = length of S
+
+// Read from end to start
+loop I from LENGTH_S - 1 to 0
+    REV = REV + S[I]
+end loop
+
+output REV</div>
+
+<p><strong>Alternative approach using WHILE loop:</strong></p>
+<div class="code-block">// Reverse string S (alternative)
+REV = ""
+I = length of S - 1
+
+loop while I >= 0
+    REV = REV + S[I]
+    I = I - 1
+end loop
+
+output REV</div>
+</div>
+
+<div class="concept-box">
+<h3>Substring Search (Linear Search in String)</h3>
+<p><strong>Purpose:</strong> Find the first occurrence of a PATTERN within a larger TEXT</p>
+<div class="code-block">// Find first occurrence of PATTERN in TEXT
+// Returns index of first match, or -1 if not found
+
+N = length of TEXT
+M = length of PATTERN
+FOUND_AT = -1
+
+loop START from 0 to N - M
+    MATCH = true
+    
+    // Check if pattern matches at position START
+    loop J from 0 to M - 1
+        if TEXT[START + J] ≠ PATTERN[J] then
+            MATCH = false
+        end if
+    end loop
+    
+    // If we found a match and haven't recorded one yet
+    if MATCH = true AND FOUND_AT = -1 then
+        FOUND_AT = START
+    end if
+end loop
+
+output FOUND_AT</div>
+
+<div class="breakdown">
+<h4>How It Works:</h4>
+<ol>
+<li><strong>Outer loop:</strong> Slides a "window" of size M across the text (from position 0 to N-M)</li>
+<li><strong>Inner loop:</strong> At each position, checks if all M characters match the pattern</li>
+<li><strong>MATCH flag:</strong> Set to false if any character doesn't match</li>
+<li><strong>Record position:</strong> If MATCH stays true, record the starting index</li>
+<li><strong>Return:</strong> First occurrence index, or -1 if pattern not found</li>
+</ol>
+</div>
+</div>
+</div>
+
+<!-- Array Traversal Section -->
+<div class="section-card">
+<div class="section-header">
+<span class="section-icon">📋</span>
+<span class="section-title">Array Traversals</span>
+</div>
+
+<div class="concept-box">
+<h3>What is Array Traversal?</h3>
+<p><strong>Array traversal</strong> means visiting each element in an array systematically (usually once) to perform some operation: calculating totals, finding extremes, counting, or transforming data.</p>
+<ul>
+<li><strong>Linear Traversal:</strong> Visit elements in order from start to end</li>
+<li><strong>Running Variables:</strong> Track totals, counts, maximums, etc.</li>
+<li><strong>Conditional Processing:</strong> Apply operations only to elements meeting criteria</li>
+<li><strong>Time Complexity:</strong> O(n) - proportional to array size</li>
+</ul>
+</div>
+
+<div class="concept-box">
+<h3>Finding Maximum and Minimum</h3>
+<p><strong>Purpose:</strong> Identify the largest and smallest values in an array</p>
+<div class="code-block">// Find MAX and MIN in array A of size N (assume N > 0)
+
+MAX = A[0]
+MIN = A[0]
+
+loop I from 1 to N - 1
+    if A[I] > MAX then
+        MAX = A[I]
+    end if
+    
+    if A[I] < MIN then
+        MIN = A[I]
+    end if
+end loop
+
+output "Maximum: ", MAX
+output "Minimum: ", MIN</div>
+
+<div class="breakdown">
+<h4>Algorithm Steps:</h4>
+<ol>
+<li><strong>Initialize:</strong> Set both MAX and MIN to first element A[0]</li>
+<li><strong>Loop from index 1:</strong> We already "processed" element 0 in initialization</li>
+<li><strong>Compare each element:</strong> Update MAX if larger, update MIN if smaller</li>
+<li><strong>Single pass:</strong> Only need to traverse array once - efficient!</li>
+</ol>
+</div>
+</div>
+
+<div class="concept-box">
+<h3>Counting Elements Meeting a Condition</h3>
+<p><strong>Purpose:</strong> Count how many elements satisfy a specific criterion</p>
+<div class="code-block">// Count non-zero elements in array A of size N
+
+COUNT = 0
+
+loop I from 0 to N - 1
+    if A[I] ≠ 0 then
+        COUNT = COUNT + 1
+    end if
+end loop
+
+output "Non-zero count: ", COUNT</div>
+
+<p><strong>Example: Count positive numbers</strong></p>
+<div class="code-block">// Count positive numbers in array A
+
+COUNT = 0
+
+loop I from 0 to N - 1
+    if A[I] > 0 then
+        COUNT = COUNT + 1
+    end if
+end loop
+
+output COUNT</div>
+
+<div class="note-box">
+<strong>Pattern:</strong> Initialize counter to 0, loop through array, increment counter when condition is met. This is a fundamental programming pattern used constantly.
+</div>
+</div>
+
+<div class="concept-box">
+<h3>Array Reversal (In-Place)</h3>
+<p><strong>Purpose:</strong> Reverse array elements without creating a new array</p>
+<div class="code-block">// Reverse array A in-place (size N)
+
+LEFT = 0
+RIGHT = N - 1
+
+loop while LEFT < RIGHT
+    // Swap elements at LEFT and RIGHT positions
+    TEMP = A[LEFT]
+    A[LEFT] = A[RIGHT]
+    A[RIGHT] = TEMP
+    
+    // Move pointers toward center
+    LEFT = LEFT + 1
+    RIGHT = RIGHT - 1
+end loop</div>
+
+<div class="breakdown">
+<h4>Two-Pointer Technique:</h4>
+<ol>
+<li><strong>LEFT pointer:</strong> Starts at beginning (index 0)</li>
+<li><strong>RIGHT pointer:</strong> Starts at end (index N-1)</li>
+<li><strong>Swap elements:</strong> Exchange values at LEFT and RIGHT positions</li>
+<li><strong>Move pointers:</strong> LEFT moves forward, RIGHT moves backward</li>
+<li><strong>Stop condition:</strong> When LEFT >= RIGHT (pointers meet in middle)</li>
+<li><strong>Space efficient:</strong> Only uses one TEMP variable - O(1) extra space</li>
+</ol>
+</div>
+</div>
+
+<div class="concept-box">
+<h3>Array Partitioning (Stable)</h3>
+<p><strong>Purpose:</strong> Reorder array so elements meeting a criterion come first, preserving relative order within each group</p>
+<div class="code-block">// Partition array A into B: even numbers first, then odd numbers
+// Maintains relative order (stable partition)
+
+K = 0  // Index for placing elements in B
+
+// First pass: copy all even numbers
+loop I from 0 to N - 1
+    if A[I] mod 2 = 0 then
+        B[K] = A[I]
+        K = K + 1
+    end if
+end loop
+
+// Second pass: copy all odd numbers
+loop I from 0 to N - 1
+    if A[I] mod 2 ≠ 0 then
+        B[K] = A[I]
+        K = K + 1
+    end if
+end loop</div>
+
+<div class="highlight">
+<strong>Why Two Passes?</strong> By processing all even numbers first, then all odd numbers, we preserve the original order within each group. This is called a "stable" partition.
+</div>
+</div>
+</div>
+
+<!-- Linear Search Section -->
+<div class="section-card">
+<div class="section-header">
+<span class="section-icon">🔍</span>
+<span class="section-title">Linear Search Algorithm</span>
+</div>
+
+<div class="concept-box">
+<h3>What is Linear Search?</h3>
+<p><strong>Linear search</strong> (also called sequential search) is the simplest search algorithm. It checks each element in order until finding the target value or reaching the end of the array.</p>
+<ul>
+<li><strong>Strategy:</strong> Check elements one by one from start to finish</li>
+<li><strong>Best Case:</strong> Target is first element - O(1)</li>
+<li><strong>Worst Case:</strong> Target is last element or not present - O(n)</li>
+<li><strong>Average Case:</strong> O(n)</li>
+<li><strong>Advantage:</strong> Works on unsorted arrays</li>
+<li><strong>Disadvantage:</strong> Slow for large datasets</li>
+</ul>
+</div>
+
+<div class="concept-box">
+<h3>Linear Search - Basic Implementation</h3>
+<div class="code-block">// Linear search for TARGET in array A of size N
+// Returns index if found, -1 if not found
+
+FOUND_INDEX = -1
+
+loop I from 0 to N - 1
+    if A[I] = TARGET then
+        FOUND_INDEX = I
+    end if
+end loop
+
+if FOUND_INDEX = -1 then
+    output "Not found"
+else
+    output "Found at index: ", FOUND_INDEX
+end if</div>
+</div>
+
+<div class="concept-box">
+<h3>Linear Search - Optimized (Early Exit)</h3>
+<div class="code-block">// Linear search with early exit
+// Stops as soon as target is found
+
+FOUND = false
+INDEX = 0
+
+loop while INDEX < N AND FOUND = false
+    if A[INDEX] = TARGET then
+        FOUND = true
+    else
+        INDEX = INDEX + 1
+    end if
+end loop
+
+if FOUND = true then
+    output "Found at index: ", INDEX
+else
+    output "Not found"
+end if</div>
+
+<div class="note-box">
+<strong>Optimization:</strong> The early exit version stops immediately upon finding the target, which can significantly improve performance when the target appears near the beginning of the array.
+</div>
+</div>
+</div>
+
+<!-- Binary Search Section -->
+<div class="section-card">
+<div class="section-header">
+<span class="section-icon">⚡</span>
+<span class="section-title">Binary Search Algorithm</span>
+</div>
+
+<div class="concept-box">
+<h3>What is Binary Search?</h3>
+<p><strong>Binary search</strong> is an efficient algorithm for finding a target value in a <strong>sorted array</strong>. It repeatedly divides the search interval in half.</p>
+<ul>
+<li><strong>Requirement:</strong> Array MUST be sorted</li>
+<li><strong>Strategy:</strong> Divide and conquer - eliminate half the remaining elements each step</li>
+<li><strong>Time Complexity:</strong> O(log n) - exponentially faster than linear search</li>
+<li><strong>Example:</strong> In array of 1,000 elements, binary search needs at most 10 comparisons (vs 1,000 for linear)</li>
+</ul>
+</div>
+
+<div class="concept-box">
+<h3>Binary Search - Implementation</h3>
+<div class="code-block">// Binary search for TARGET in sorted array A of size N
+// Returns index if found, -1 if not found
+
+LEFT = 0
+RIGHT = N - 1
+FOUND_INDEX = -1
+
+loop while LEFT <= RIGHT
+    // Calculate middle index
+    MID = (LEFT + RIGHT) div 2
+    
+    if A[MID] = TARGET then
+        FOUND_INDEX = MID
+        LEFT = RIGHT + 1  // Exit loop
+    else if A[MID] < TARGET then
+        // Target is in right half
+        LEFT = MID + 1
+    else
+        // Target is in left half
+        RIGHT = MID - 1
+    end if
+end loop
+
+if FOUND_INDEX = -1 then
+    output "Not found"
+else
+    output "Found at index: ", FOUND_INDEX
+end if</div>
+
+<div class="breakdown">
+<h4>How Binary Search Works:</h4>
+<ol>
+<li><strong>Initialize pointers:</strong> LEFT = 0 (start), RIGHT = N-1 (end)</li>
+<li><strong>Calculate middle:</strong> MID = (LEFT + RIGHT) div 2</li>
+<li><strong>Compare with target:</strong>
+    <ul style="margin-top:8px">
+        <li>If A[MID] = TARGET → Found it!</li>
+        <li>If A[MID] < TARGET → Search right half (LEFT = MID + 1)</li>
+        <li>If A[MID] > TARGET → Search left half (RIGHT = MID - 1)</li>
+    </ul>
+</li>
+<li><strong>Repeat:</strong> Until found or LEFT > RIGHT (not in array)</li>
+<li><strong>Efficiency:</strong> Eliminates half of remaining elements each iteration</li>
+</ol>
+</div>
+
+<div class="highlight">
+<strong>Why "div"?</strong> The <code>div</code> operator performs integer division (discards remainder). For example: 7 div 2 = 3. This ensures MID is always a valid integer index.
+</div>
+</div>
+
+<div class="concept-box">
+<h3>Comparison: Linear vs Binary Search</h3>
+<table class="comparison-table">
+<thead>
+<tr>
+<th>Feature</th>
+<th>Linear Search</th>
+<th>Binary Search</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Requirement</strong></td>
+<td>None (works on any array)</td>
+<td>Array MUST be sorted</td>
+</tr>
+<tr>
+<td><strong>Time Complexity</strong></td>
+<td>O(n)</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td><strong>Best Case</strong></td>
+<td>O(1) - first element</td>
+<td>O(1) - middle element</td>
+</tr>
+<tr>
+<td><strong>Worst Case</strong></td>
+<td>O(n) - last or not present</td>
+<td>O(log n) - not present</td>
+</tr>
+<tr>
+<td><strong>For 1,000 elements</strong></td>
+<td>Up to 1,000 comparisons</td>
+<td>Up to 10 comparisons</td>
+</tr>
+<tr>
+<td><strong>When to Use</strong></td>
+<td>Small or unsorted arrays</td>
+<td>Large sorted arrays</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- Practice Questions -->
+<div class="section-card">
+<h2 style="color:#f5576c;margin-bottom:25px;font-size:1.8em">📝 IB-Style Practice Questions</h2>
+
+<!-- Question 1 -->
+<div class="question-card">
+<span class="qnum">Question 1</span>
+<div class="qtxt">Write pseudocode to <strong>count how many times a specific letter appears in a string</strong>. Your algorithm should be case-sensitive (e.g., 'A' and 'a' are different).</div>
+<textarea id="a1" placeholder="Write your pseudocode here...
+
+Example:
+STRING = 'Hello World'
+LETTER = 'l'
+// Your algorithm should count 3 occurrences"></textarea>
+<button class="btn-reveal" onclick="toggle(1)">Reveal Answer</button>
+<button class="btn-clear" onclick="clr(1)">Clear</button>
+<div class="answer" id="s1">
+<h4>✓ Model Answer:</h4>
+<div class="code-block">// Count occurrences of LETTER in STRING
+
+COUNT = 0
+LENGTH = length of STRING
+
+loop I from 0 to LENGTH - 1
+    if STRING[I] = LETTER then
+        COUNT = COUNT + 1
+    end if
+end loop
+
+output "The letter '", LETTER, "' appears ", COUNT, " times"</div>
+
+<div class="breakdown">
+<h4>Line-by-Line Breakdown:</h4>
+<ol>
+<li><strong>COUNT = 0</strong> - Initialize counter to zero</li>
+<li><strong>LENGTH = length of STRING</strong> - Get total characters</li>
+<li><strong>loop I from 0 to LENGTH - 1</strong> - Traverse entire string</li>
+<li style="margin-left:20px"><strong>if STRING[I] = LETTER then</strong> - Check if current character matches</li>
+<li style="margin-left:40px"><strong>COUNT = COUNT + 1</strong> - Increment counter</li>
+<li style="margin-left:20px"><strong>end if</strong></li>
+<li><strong>end loop</strong></li>
+<li><strong>output result</strong> - Display count</li>
+</ol>
+</div>
+
+<p><strong>Key Points:</strong></p>
+<ul>
+<li>Initialize counter before loop</li>
+<li>Use character-by-character comparison with string indexing</li>
+<li>Case-sensitive comparison (STRING[I] = LETTER)</li>
+<li>Time complexity: O(n) where n is string length</li>
+</ul>
+</div>
+</div>
+
+<!-- Question 2 -->
+<div class="question-card">
+<span class="qnum">Question 2</span>
+<div class="qtxt">Write pseudocode to find the <strong>last occurrence</strong> of a PATTERN in TEXT. If the pattern appears multiple times, return the index of the final occurrence. Return -1 if not found.</div>
+<textarea id="a2" placeholder="Write your pseudocode here...
+
+Example:
+TEXT = 'the cat and the dog'
+PATTERN = 'the'
+// Should return index 12 (second 'the')"></textarea>
+<button class="btn-reveal" onclick="toggle(2)">Reveal Answer</button>
+<button class="btn-clear" onclick="clr(2)">Clear</button>
+<div class="answer" id="s2">
+<h4>✓ Model Answer:</h4>
+<div class="code-block">// Find LAST occurrence of PATTERN in TEXT
+
+N = length of TEXT
+M = length of PATTERN
+LAST_FOUND = -1
+
+// Scan from right to left (reverse direction)
+loop START from N - M to 0
+    MATCH = true
+    
+    // Check if pattern matches at this position
+    loop J from 0 to M - 1
+        if TEXT[START + J] ≠ PATTERN[J] then
+            MATCH = false
+        end if
+    end loop
+    
+    // If match found and it's the first we've seen (going backwards)
+    if MATCH = true AND LAST_FOUND = -1 then
+        LAST_FOUND = START
+    end if
+end loop
+
+output LAST_FOUND</div>
+
+<div class="breakdown">
+<h4>Key Difference from First Occurrence:</h4>
+<ol>
+<li><strong>Reverse traversal:</strong> START goes from N-M down to 0</li>
+<li><strong>First match found:</strong> When scanning backwards, the first match we find IS the last occurrence in the original string</li>
+<li><strong>Early exit possible:</strong> Could add condition to stop after first match found</li>
+</ol>
+</div>
+
+<p><strong>Alternative - Forward Scan Updating:</strong></p>
+<div class="code-block">// Alternative: scan forward but keep updating
+
+LAST_FOUND = -1
+
+loop START from 0 to N - M
+    MATCH = true
+    
+    loop J from 0 to M - 1
+        if TEXT[START + J] ≠ PATTERN[J] then
+            MATCH = false
+        end if
+    end loop
+    
+    if MATCH = true then
+        LAST_FOUND = START  // Keep updating (no AND condition)
+    end if
+end loop
+
+output LAST_FOUND</div>
+
+<p style="color:#555">This version scans forward but keeps updating LAST_FOUND every time a match is found, so it ends up with the last occurrence.</p>
+</div>
+</div>
+
+<!-- Question 3 -->
+<div class="question-card">
+<span class="qnum">Question 3</span>
+<div class="qtxt">Given an array of test SCORES, write pseudocode to calculate the <strong>average of all scores that are 50 or higher</strong> (passing grades). If no scores are ≥ 50, output "No passing grades".</div>
+<textarea id="a3" placeholder="Write your pseudocode here...
+
+Example:
+SCORES = [45, 67, 52, 30, 88, 49, 75]
+// Should calculate average of: 67, 52, 88, 75
+// Average = 70.5"></textarea>
+<button class="btn-reveal" onclick="toggle(3)">Reveal Answer</button>
+<button class="btn-clear" onclick="clr(3)">Clear</button>
+<div class="answer" id="s3">
+<h4>✓ Model Answer:</h4>
+<div class="code-block">// Calculate average of passing scores (>= 50)
+
+TOTAL = 0
+COUNT = 0
+N = size of SCORES array
+
+loop I from 0 to N - 1
+    if SCORES[I] >= 50 then
+        TOTAL = TOTAL + SCORES[I]
+        COUNT = COUNT + 1
+    end if
+end loop
+
+if COUNT = 0 then
+    output "No passing grades"
+else
+    AVERAGE = TOTAL / COUNT
+    output "Average passing grade: ", AVERAGE
+end if</div>
+
+<div class="breakdown">
+<h4>Line-by-Line Breakdown:</h4>
+<ol>
+<li><strong>TOTAL = 0</strong> - Accumulator for sum</li>
+<li><strong>COUNT = 0</strong> - Count of passing grades</li>
+<li><strong>loop through array</strong> - Examine each score</li>
+<li style="margin-left:20px"><strong>if SCORES[I] >= 50</strong> - Check if passing</li>
+<li style="margin-left:40px"><strong>TOTAL = TOTAL + SCORES[I]</strong> - Add to sum</li>
+<li style="margin-left:40px"><strong>COUNT = COUNT + 1</strong> - Increment count</li>
+<li><strong>Check if COUNT = 0</strong> - Handle case with no passing grades</li>
+<li><strong>Calculate AVERAGE = TOTAL / COUNT</strong> - Divide sum by count</li>
+</ol>
+</div>
+
+<p><strong>Key Points:</strong></p>
+<ul>
+<li>Use TWO accumulators: TOTAL (sum) and COUNT (number of items)</li>
+<li>Only include scores meeting the condition (>= 50)</li>
+<li>Check for division by zero before calculating average</li>
+<li>This is a "conditional aggregation" pattern - very common in programming</li>
+</ul>
+</div>
+</div>
+
+<!-- Question 4 -->
+<div class="question-card">
+<span class="qnum">Question 4</span>
+<div class="qtxt">Write pseudocode to implement <strong>linear search</strong> that finds ALL occurrences of a TARGET value in an array, storing their indices in a result array. If the target is not found, the result array should be empty.</div>
+<textarea id="a4" placeholder="Write your pseudocode here...
+
+Example:
+A = [5, 2, 8, 2, 9, 2, 1]
+TARGET = 2
+// Should find indices: 1, 3, 5"></textarea>
+<button class="btn-reveal" onclick="toggle(4)">Reveal Answer</button>
+<button class="btn-clear" onclick="clr(4)">Clear</button>
+<div class="answer" id="s4">
+<h4>✓ Model Answer:</h4>
+<div class="code-block">// Find ALL occurrences of TARGET in array A
+
+N = size of A
+K = 0  // Index for RESULTS array
+
+// Create results array (worst case: all elements match)
+RESULTS = new array of size N
+
+loop I from 0 to N - 1
+    if A[I] = TARGET then
+        RESULTS[K] = I
+        K = K + 1
+    end if
+end loop
+
+// Output results
+if K = 0 then
+    output "Target not found"
+else
+    output "Found at indices:"
+    loop J from 0 to K - 1
+        output RESULTS[J]
+    end loop
+end if</div>
+
+<div class="breakdown">
+<h4>Algorithm Analysis:</h4>
+<ol>
+<li><strong>RESULTS array:</strong> Stores indices where target is found</li>
+<li><strong>K counter:</strong> Tracks how many occurrences found (also next insertion position)</li>
+<li><strong>Single pass:</strong> One loop through array - O(n) time</li>
+<li><strong>Space efficient:</strong> Only use K elements of RESULTS array</li>
+<li><strong>Output:</strong> Loop through first K elements of RESULTS</li>
+</ol>
+</div>
+
+<p><strong>Alternative Using Collection:</strong></p>
+<div class="code-block">// Alternative with dynamic collection
+
+RESULTS = empty collection
+
+loop I from 0 to N - 1
+    if A[I] = TARGET then
+        add I to RESULTS
+    end if
+end loop
+
+if RESULTS is empty then
+    output "Target not found"
+else
+    output "Found at indices: ", RESULTS
+end if</div>
+
+<p style="color:#555">This version uses a collection that grows dynamically, which is cleaner but may not be available in all IB contexts.</p>
+</div>
+</div>
+
+<!-- Question 5 -->
+<div class="question-card">
+<span class="qnum">Question 5</span>
+<div class="qtxt">Write pseudocode to implement <strong>binary search</strong> on a sorted array. Your algorithm should return the index of the target if found, or -1 if not found. Include clear comments explaining the logic.</div>
+<textarea id="a5" placeholder="Write your pseudocode here...
+
+Example:
+A = [2, 5, 8, 12, 16, 23, 38, 45, 56, 67, 78]
+TARGET = 23
+// Should return index 5"></textarea>
+<button class="btn-reveal" onclick="toggle(5)">Reveal Answer</button>
+<button class="btn-clear" onclick="clr(5)">Clear</button>
+<div class="answer" id="s5">
+<h4>✓ Model Answer:</h4>
+<div class="code-block">// Binary search for TARGET in sorted array A
+
+LEFT = 0
+RIGHT = N - 1
+FOUND_INDEX = -1
+
+loop while LEFT <= RIGHT
+    // Calculate middle index (integer division)
+    MID = (LEFT + RIGHT) div 2
+    
+    if A[MID] = TARGET then
+        // Found it!
+        FOUND_INDEX = MID
+        LEFT = RIGHT + 1  // Exit loop
+        
+    else if A[MID] < TARGET then
+        // Target must be in right half
+        // Discard left half including middle
+        LEFT = MID + 1
+        
+    else
+        // A[MID] > TARGET
+        // Target must be in left half
+        // Discard right half including middle
+        RIGHT = MID - 1
+    end if
+end loop
+
+if FOUND_INDEX = -1 then
+    output "Target not found"
+else
+    output "Found at index: ", FOUND_INDEX
+end if</div>
+
+<div class="breakdown">
+<h4>📋 Step-by-Step Trace for A = [2, 5, 8, 12, 16, 23, 38, 45, 56, 67, 78], TARGET = 23:</h4>
+<div style="background:#fff;padding:15px;border-radius:8px;margin:15px 0;font-family:monospace;font-size:0.9em;line-height:1.8">
+<strong>Iteration 1:</strong><br>
+LEFT = 0, RIGHT = 10<br>
+MID = (0 + 10) div 2 = 5<br>
+A[5] = 23 = TARGET → FOUND! Return index 5<br>
+</div>
+
+<strong>If TARGET was 45:</strong>
+<div style="background:#fff;padding:15px;border-radius:8px;margin:15px 0;font-family:monospace;font-size:0.9em;line-height:1.8">
+<strong>Iteration 1:</strong> LEFT=0, RIGHT=10, MID=5, A[5]=23 < 45 → LEFT=6<br>
+<strong>Iteration 2:</strong> LEFT=6, RIGHT=10, MID=8, A[8]=56 > 45 → RIGHT=7<br>
+<strong>Iteration 3:</strong> LEFT=6, RIGHT=7, MID=6, A[6]=38 < 45 → LEFT=7<br>
+<strong>Iteration 4:</strong> LEFT=7, RIGHT=7, MID=7, A[7]=45 = TARGET → FOUND! Return 7<br>
+</div>
+</div>
+
+<p><strong>Key Points:</strong></p>
+<ul>
+<li><strong>Requirement:</strong> Array MUST be sorted for binary search to work</li>
+<li><strong>div operator:</strong> Integer division ensures MID is always a valid index</li>
+<li><strong>Three cases:</strong> Equal (found), less than (search right), greater than (search left)</li>
+<li><strong>Efficiency:</strong> O(log n) - cuts search space in half each iteration</li>
+<li><strong>Loop condition:</strong> LEFT <= RIGHT ensures we check all possibilities</li>
+</ul>
+
+<div class="highlight">
+<strong>Common Mistake:</strong> Forgetting to update LEFT or RIGHT correctly. Remember: after checking MID, we exclude it from the next search by setting LEFT = MID + 1 or RIGHT = MID - 1.
+</div>
+</div>
+</div>
+
+<!-- Question 6 -->
+<div class="question-card">
+<span class="qnum">Question 6</span>
+<div class="qtxt">Write pseudocode to reorder an array so that <strong>negative numbers come first, then zeros, then positive numbers</strong>, while preserving the relative order within each group (stable partition).</div>
+<textarea id="a6" placeholder="Write your pseudocode here...
+
+Example:
+A = [5, -2, 0, 3, -7, 0, -1, 8, 0, 4]
+Result should be: [-2, -7, -1, 0, 0, 0, 5, 3, 8, 4]"></textarea>
+<button class="btn-reveal" onclick="toggle(6)">Reveal Answer</button>
+<button class="btn-clear" onclick="clr(6)">Clear</button>
+<div class="answer" id="s6">
+<h4>✓ Model Answer:</h4>
+<div class="code-block">// Three-way stable partition: negatives, zeros, positives
+
+N = size of A
+B = new array of size N
+K = 0  // Index for placing elements in B
+
+// First pass: copy all negative numbers
+loop I from 0 to N - 1
+    if A[I] < 0 then
+        B[K] = A[I]
+        K = K + 1
+    end if
+end loop
+
+// Second pass: copy all zeros
+loop I from 0 to N - 1
+    if A[I] = 0 then
+        B[K] = A[I]
+        K = K + 1
+    end if
+end loop
+
+// Third pass: copy all positive numbers
+loop I from 0 to N - 1
+    if A[I] > 0 then
+        B[K] = A[I]
+        K = K + 1
+    end if
+end loop
+
+// Copy B back to A (if needed)
+loop I from 0 to N - 1
+    A[I] = B[I]
+end loop
+
+output "Partitioned array: ", A</div>
+
+<div class="breakdown">
+<h4>Why Three Passes?</h4>
+<ol>
+<li><strong>Pass 1 - Negatives:</strong> Copies all negative numbers in their original order</li>
+<li><strong>Pass 2 - Zeros:</strong> Copies all zeros (maintaining count)</li>
+<li><strong>Pass 3 - Positives:</strong> Copies all positive numbers in their original order</li>
+<li><strong>Stability Preserved:</strong> Within each group, elements appear in the same order as the original array</li>
+<li><strong>K counter:</strong> Automatically tracks the next available position in B</li>
+</ol>
+</div>
+
+<p><strong>Trace Example: A = [5, -2, 0, 3, -7]</strong></p>
+<div style="background:#fff;padding:15px;border-radius:8px;margin:15px 0;font-family:monospace;font-size:0.9em;line-height:1.8">
+After Pass 1 (negatives): B = [-2, -7, ?, ?, ?], K = 2<br>
+After Pass 2 (zeros): B = [-2, -7, 0, ?, ?], K = 3<br>
+After Pass 3 (positives): B = [-2, -7, 0, 5, 3], K = 5<br>
+Final result: [-2, -7, 0, 5, 3]
+</div>
+
+<p><strong>Key Points:</strong></p>
+<ul>
+<li>Three separate passes = O(3n) = O(n) time complexity</li>
+<li>Requires extra array of size N = O(n) space</li>
+<li>Stable partition - preserves relative order</li>
+<li>Easy to extend to more categories (just add more passes)</li>
+</ul>
+</div>
+</div>
+
+</div>
+
+<footer>
+<p>© 2025 IB Data Handling Study Guide | DP Computer Science</p>
+<p style="margin-top:10px;font-size:0.9em">Master arrays, strings, and searching algorithms for your IB exams!</p>
+<p style="margin-top:5px;font-size:0.85em">
+<a href="https://pseudocodeinteractive.netlify.app/">Pseudocode Practice</a> |
+<a href="https://pseudocode.deepjain.com/">Pseudocode Reference</a>
+</p>
+</footer>
+
+</div>
+
+<script>
+function toggle(n){const s=document.getElementById('s'+n);const b=event.target;if(s.classList.contains('show')){s.classList.remove('show');b.textContent='Reveal Answer'}else{s.classList.add('show');b.textContent='Hide Answer';save(n)}}
+function clr(n){if(confirm('Clear your answer?')){document.getElementById('a'+n).value='';localStorage.removeItem('data'+n)}}
+function save(n){localStorage.setItem('datav'+n,'1')}
+document.querySelectorAll('textarea').forEach((t,i)=>{const n=i+1;const saved=localStorage.getItem('data'+n);if(saved)t.value=saved;t.addEventListener('input',()=>localStorage.setItem('data'+n,t.value))});
+</script>
+</body>
+</html>
